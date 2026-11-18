@@ -2,18 +2,18 @@ package com.harshit.blogapi.payload;
 
 import lombok.Data;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Data
 public class SignUpRequest {
 	@NotBlank
-	@Size(min = 4, max = 40)
+	@Size(min = 1, max = 40)
 	private String firstName;
 
 	@NotBlank
-	@Size(min = 4, max = 40)
+	@Size(min = 1, max = 40)
 	private String lastName;
 
 	@NotBlank

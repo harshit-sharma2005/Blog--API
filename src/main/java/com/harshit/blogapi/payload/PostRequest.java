@@ -2,9 +2,9 @@ package com.harshit.blogapi.payload;
 
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,11 +13,11 @@ import java.util.List;
 public class PostRequest {
 
 	@NotBlank
-	@Size(min = 10)
+	@Size(min = 4, max = 255)
 	private String title;
 
 	@NotBlank
-	@Size(min = 50)
+	@Size(min = 10)
 	private String body;
 
 	@NotNull
