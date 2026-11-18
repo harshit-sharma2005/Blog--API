@@ -21,12 +21,13 @@ import java.util.Objects;
 @ControllerAdvice
 public class RestControllerExceptionHandler {
 
+	@ExceptionHandler(BlogapiException.class)
+	@ResponseBody
 	public ResponseEntity<ApiResponse> resolveException(BlogapiException exception) {
 		String message = exception.getMessage();
 		HttpStatus status = exception.getStatus();
 
 		ApiResponse apiResponse = new ApiResponse();
-
 		apiResponse.setSuccess(Boolean.FALSE);
 		apiResponse.setMessage(message);
 
@@ -37,9 +38,7 @@ public class RestControllerExceptionHandler {
 	@ResponseBody
 	@ResponseStatus(code = HttpStatus.UNAUTHORIZED)
 	public ResponseEntity<ApiResponse> resolveException(UnauthorizedException exception) {
-
 		ApiResponse apiResponse = exception.getApiResponse();
-
 		return new ResponseEntity<>(apiResponse, HttpStatus.UNAUTHORIZED);
 	}
 
@@ -47,7 +46,6 @@ public class RestControllerExceptionHandler {
 	@ResponseBody
 	public ResponseEntity<ApiResponse> resolveException(BadRequestException exception) {
 		ApiResponse apiResponse = exception.getApiResponse();
-
 		return new ResponseEntity<>(apiResponse, HttpStatus.BAD_REQUEST);
 	}
 
@@ -55,7 +53,6 @@ public class RestControllerExceptionHandler {
 	@ResponseBody
 	public ResponseEntity<ApiResponse> resolveException(ResourceNotFoundException exception) {
 		ApiResponse apiResponse = exception.getApiResponse();
-
 		return new ResponseEntity<>(apiResponse, HttpStatus.NOT_FOUND);
 	}
 
@@ -63,11 +60,10 @@ public class RestControllerExceptionHandler {
 	@ResponseBody
 	public ResponseEntity<ApiResponse> resolveException(AccessDeniedException exception) {
 		ApiResponse apiResponse = exception.getApiResponse();
-
-		return new ResponseEntity< >(apiResponse, HttpStatus.FORBIDDEN);
+		return new ResponseEntity<>(apiResponse, HttpStatus.FORBIDDEN);
 	}
 
-	@ExceptionHandler({ MethodArgumentNotValidException.class })
+	@ExceptionHandler({MethodArgumentNotValidException.class})
 	@ResponseBody
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ResponseEntity<ExceptionResponse> resolveException(MethodArgumentNotValidException ex) {
@@ -80,7 +76,7 @@ public class RestControllerExceptionHandler {
 				HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST);
 	}
 
-	@ExceptionHandler({ MethodArgumentTypeMismatchException.class })
+	@ExceptionHandler({MethodArgumentTypeMismatchException.class})
 	@ResponseBody
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ResponseEntity<ExceptionResponse> resolveException(MethodArgumentTypeMismatchException ex) {
@@ -92,7 +88,7 @@ public class RestControllerExceptionHandler {
 				HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST);
 	}
 
-	@ExceptionHandler({ HttpRequestMethodNotSupportedException.class })
+	@ExceptionHandler({HttpRequestMethodNotSupportedException.class})
 	@ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
 	@ResponseBody
 	public ResponseEntity<ExceptionResponse> resolveException(HttpRequestMethodNotSupportedException ex) {
@@ -100,12 +96,11 @@ public class RestControllerExceptionHandler {
 				+ ex.getSupportedHttpMethods();
 		List<String> messages = new ArrayList<>(1);
 		messages.add(message);
-
 		return new ResponseEntity<>(new ExceptionResponse(messages, HttpStatus.METHOD_NOT_ALLOWED.getReasonPhrase(),
 				HttpStatus.METHOD_NOT_ALLOWED.value()), HttpStatus.METHOD_NOT_ALLOWED);
 	}
 
-	@ExceptionHandler({ HttpMessageNotReadableException.class })
+	@ExceptionHandler({HttpMessageNotReadableException.class})
 	@ResponseBody
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ResponseEntity<ExceptionResponse> resolveException(HttpMessageNotReadableException ex) {
