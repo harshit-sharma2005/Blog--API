@@ -169,6 +169,7 @@ public class PostServiceImpl implements PostService {
 
 		PostResponse postResponse = new PostResponse();
 
+		postResponse.setId(newPost.getId());
 		postResponse.setTitle(newPost.getTitle());
 		postResponse.setBody(newPost.getBody());
 		postResponse.setCategory(newPost.getCategory().getName());
