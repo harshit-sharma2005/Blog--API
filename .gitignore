@@ -30,3 +30,14 @@
 /dist/
 /nbdist/
 /.nb-gradle/
+
+### Frontend ###
+blog-frontend/node_modules/
+blog-frontend/dist/
+blog-frontend/.env.local
+
+### Misc ###
+all_source.txt
+blog_api_interview_notes.md
+app.log
+*.log
